@@ -2,7 +2,7 @@ import { getRandomTheme } from "./themeSelector";
 import type { Theme } from "../data/themes";
 import { getTodayString } from "./date";
 
-type ChallengeStateProps = {
+export type ChallengeStateProps = {
   date: string,
   challenges: Theme[];
   currentIndex: number,
@@ -12,15 +12,21 @@ type ChallengeStateProps = {
 const STORAGE_KEY = 'challenge-state';
 
 export function loadChallengeState() {
-  const stored = localStorage.getItem(STORAGE_KEY);
   const today = getTodayString();
 
-  if (stored) {
-    const state = JSON.parse(stored);
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
 
-    if (state.date === today) {
-      return state;
+    if (stored) {
+      const state = JSON.parse(stored);
+
+      if (state.date === today) {
+        return state;
+      }
     }
+  } catch (error) {
+    console.warn('Failed to load challenge state:', error);
+    clearChallengeState();
   }
 
   return createNewChallengeState(today);
