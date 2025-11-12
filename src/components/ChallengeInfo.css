@@ -1,0 +1,170 @@
+.challenge-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1rem;
+  border-style: solid;
+  border-width: 2px;
+  margin: 1.5rem 1rem 0;
+}
+
+/* Challenge header  */
+.challenge-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  text-align: center;
+}
+
+.challenge-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+/* Progress dots */
+.progress-dots {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dot {
+  font-size: 1rem;
+}
+
+.dot.locked {
+  /*color: #d1d5db;*/
+  color: #1a1a1a;
+
+}
+
+.dot.generated {
+  /*color: #9ca3af;*/
+  color: #DD3418;
+}
+
+.dot.active {
+  /*color: #374151;*/
+  color: #DD3418;
+  font-size: 1.25rem;
+  transform: scale(1.2);
+}
+
+/*  Theme card */
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-top: 1px dashed #DD3418;
+  border-bottom: 1px dashed #DD3418;
+  color: white;
+  text-align: center;
+}
+
+.theme-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: black;
+}
+
+.theme-description {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.95;
+  color: #000000;
+}
+
+/* Nav */
+.challenge-navigation {
+  display: flex;
+  justify-content: center;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-btn {
+  padding: 0.625rem 1rem;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-previous {
+  /*background: #f3f4f6;*/
+  background: #222222;
+  color: #FFFFFF;
+  /*color: #374151;*/
+}
+
+.btn-previous:hover {
+ /* background: #e5e7eb;*/
+ background: #4b4b4b;
+}
+
+.btn-next {
+  background: #222222;
+  color: #FFFFFF;
+}
+
+.btn-next:hover {
+  background: #4b4b4b;
+}
+
+.btn-reroll {
+  /*color: #374151;*/
+  background: #222222;
+  color: #FFFFFF;
+}
+
+.btn-reroll:hover:not(.disabled) {
+  background: #4b4b4b;
+}
+
+.btn-reroll.disabled {
+  background: #d1d5db;
+  color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (min-width: 640px) {
+  .challenge-info {
+    padding: 1.5rem;
+    gap: 1.5rem;
+    margin: 2rem auto 0;
+    max-width: 600px;
+  }
+
+  .challenge-name {
+    font-size: 1.25rem;
+  }
+
+  .theme-name {
+    font-size: 1.75rem;
+  }
+
+  .theme-description {
+    font-size: 1rem;
+  }
+
+  .nav-buttons {
+    gap: 0.75rem;
+  }
+
+  .nav-btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+  }
+}

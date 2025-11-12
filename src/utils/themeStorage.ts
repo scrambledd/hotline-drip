@@ -38,7 +38,7 @@ function createNewChallengeState(date: string) {
     date,
     challenges: [randomTheme],
     currentIndex: 0,
-    rerollsRemaining: 3
+    rerollsRemaining: 2
   };
 }
 

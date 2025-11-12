@@ -4,16 +4,35 @@
   box-sizing: border-box;
 }
 
-/*
+
 @font-face {
   font-family: hdFont;
-  src: url('/font.ttf')
+  src: url('/hdFont.ttf')
 }
-  */
-
-  /*
+  
 body {
   font-family: hdFont, serif;
-}
+  /*
+  background-color: #faf3dd;
   */
+  /*
+  background-color: rgba(238, 237, 233);
+  */
+  /*
+  background-color: rgba(241, 238, 231);
+  */
+  background-color: rgba(247, 246, 242);
+  color: #303030;
+  
+  /*
+  background-color: rgba(240, 230, 228);
+  */
+
+}
+
+button {
+  font-family: inherit;
+}
+
+
 
