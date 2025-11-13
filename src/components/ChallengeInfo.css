@@ -3,12 +3,10 @@
   flex-direction: column;
   gap: 1.25rem;
   padding: 1rem;
-  border-style: solid;
-  border-width: 2px;
-  margin: 1.5rem 1rem 0;
+  border: 2px solid #1a1a1a;
+  margin: 1.5rem 1rem 2rem;
 }
 
-/* Challenge header  */
 .challenge-header {
   display: flex;
   flex-direction: column;
@@ -18,13 +16,9 @@
 }
 
 .challenge-name {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin: 0;
+  font-size: 1.2rem;
 }
 
-/* Progress dots */
 .progress-dots {
   display: flex;
   gap: 0.5rem;
@@ -53,7 +47,6 @@
   transform: scale(1.2);
 }
 
-/*  Theme card */
 .theme-card {
   display: flex;
   flex-direction: column;
@@ -61,29 +54,16 @@
   padding: 1.5rem;
   border-top: 1px dashed #DD3418;
   border-bottom: 1px dashed #DD3418;
-  color: white;
   text-align: center;
 }
 
 .theme-name {
   font-size: 1.5rem;
-  font-weight: 700;
-  margin: 0;
-  color: black;
 }
 
 .theme-description {
   font-size: 0.95rem;
   line-height: 1.5;
-  margin: 0;
-  opacity: 0.95;
-  color: #000000;
-}
-
-/* Nav */
-.challenge-navigation {
-  display: flex;
-  justify-content: center;
 }
 
 .nav-buttons {
@@ -94,18 +74,14 @@
 }
 
 .nav-btn {
-  padding: 0.625rem 1rem;
-  font-size: 0.9rem;
-  border: none;
+  padding: 1rem 1rem;
+  font-size: 1rem;
   cursor: pointer;
   transition: all 0.2s ease;
-}
-
-.btn-previous {
-  /*background: #f3f4f6;*/
-  background: #222222;
+  border: none;
+  background: #1a1a1a;
   color: #FFFFFF;
-  /*color: #374151;*/
+  border: none;
 }
 
 .btn-previous:hover {
@@ -113,19 +89,8 @@
  background: #4b4b4b;
 }
 
-.btn-next {
-  background: #222222;
-  color: #FFFFFF;
-}
-
 .btn-next:hover {
   background: #4b4b4b;
-}
-
-.btn-reroll {
-  /*color: #374151;*/
-  background: #222222;
-  color: #FFFFFF;
 }
 
 .btn-reroll:hover:not(.disabled) {
@@ -143,7 +108,7 @@
   .challenge-info {
     padding: 1.5rem;
     gap: 1.5rem;
-    margin: 2rem auto 0;
+    margin: 2rem auto 2rem;
     max-width: 600px;
   }
 

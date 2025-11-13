@@ -57,7 +57,6 @@ export function ChallengeInfo({ state, theme, onPrevious, onNext, onReroll }: Ch
         <p className="theme-description">{theme.description}</p>
       </div>
 
-      <div className="challenge-navigation">
         <div className="nav-buttons">
           {canGoPrevious && (
             <button onClick={onPrevious} className="nav-btn btn-previous">
@@ -80,7 +79,6 @@ export function ChallengeInfo({ state, theme, onPrevious, onNext, onReroll }: Ch
           </button>
 
         </div>
-      </div>
     </div>
   );
 }
