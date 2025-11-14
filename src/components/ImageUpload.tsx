@@ -4,10 +4,11 @@ import { Upload, X } from "lucide-react"
 
 type ImageUploadProps = {
   onImageSelected: (file: File) => void;
-  isLoading: boolean; 
+  onRateOutfit: () => void;
+  isLoading: boolean;
 }
 
-export function ImageUpload({ onImageSelected, isLoading }: ImageUploadProps) {
+export function ImageUpload({ onImageSelected, onRateOutfit, isLoading }: ImageUploadProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -36,7 +37,7 @@ export function ImageUpload({ onImageSelected, isLoading }: ImageUploadProps) {
         type="file"
         accept="image/*"
         onChange={handleFileChange}
-        style={{display: 'none'}}
+        style={{ display: 'none' }}
         disabled={isLoading}
       />
 
@@ -47,7 +48,7 @@ export function ImageUpload({ onImageSelected, isLoading }: ImageUploadProps) {
         >
           <div className="upload-content">
             <span className="upload-label">Upload your outfit photo</span>
-            <Upload size={30}/>
+            <Upload size={30} />
           </div>
         </div>
       ) : (
@@ -63,6 +64,20 @@ export function ImageUpload({ onImageSelected, isLoading }: ImageUploadProps) {
               <X size={20} />
             </button>
           </div>
+          <button
+            className="rate-outfit-btn"
+            onClick={onRateOutfit}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <span className="loading-text">
+                Analyzing outfit<span className="dots"></span>
+              </span>
+            ) : (
+              "Rate outfit"
+            )}
+
+          </button>
         </div>
       )}
     </>

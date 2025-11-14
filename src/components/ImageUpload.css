@@ -43,7 +43,9 @@
 
 .image-preview {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
 
 .image-container {
@@ -84,6 +86,46 @@
 .close-btn:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+.rate-outfit-btn {
+  padding: 1rem 1.25rem;
+  background-color: #DD3418;
+  color: white;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 215px;
+  text-align: center;
+}
+
+.rate-outfit-btn:hover:not(:disabled) {
+  background-color: rgba(221, 52, 24, 0.8);
+}
+
+.rate-outfit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  /*background-color: #9ca3af;*/
+}
+
+.loading-text {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dots::after {
+  content: '';
+  animation: dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+  100% { content: ''; }
 }
 
 @media (min-width: 640px) {

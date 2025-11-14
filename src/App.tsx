@@ -13,10 +13,13 @@ const currentTheme = state.challenges[state.currentIndex];
 
 const handleImageSelected = (file: File) => {
   console.log('Image selected:', file.name);
-  // Add your image handling logic here
-  setIsLoading(true);
-  // Simulate processing - remove this when you add real logic
   setTimeout(() => setIsLoading(false), 1000);
+};
+
+const handleRateOutfit = () => {
+  console.log('Rating outfit...');
+  setIsLoading(true);
+  setTimeout(() => setIsLoading(false), 3000);
 };
 
   return (
@@ -31,6 +34,7 @@ const handleImageSelected = (file: File) => {
 
         <ImageUpload
         onImageSelected={handleImageSelected}
+        onRateOutfit={handleRateOutfit}
         isLoading={isLoading}
       />
     </>
