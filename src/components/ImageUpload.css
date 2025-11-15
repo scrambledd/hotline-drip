@@ -46,6 +46,7 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  margin: 0 20px;
 }
 
 .image-container {
@@ -57,7 +58,7 @@
   display: block;
   max-width: 100%;
   height: auto;
-  max-height: 250px;
+  max-height: 400px;
   object-fit: contain;
   border-radius: 4px;
 }
@@ -89,14 +90,14 @@
 }
 
 .rate-outfit-btn {
-  padding: 1rem 1.25rem;
+  padding: 1rem 0;
   background-color: #DD3418;
   color: white;
   border: none;
-  font-size: 0.95rem;
+  font-size: 1rem;
   cursor: pointer;
   transition: all 0.2s ease;
-  min-width: 215px;
+  min-width: 240px;
   text-align: center;
 }
 
@@ -130,19 +131,29 @@
 
 @media (min-width: 640px) {
   .image-upload {
-    padding: 3rem;
-    margin: 20px auto;
-    max-width: 600px;
+    padding: 4rem;
+    margin: 0 auto 3rem;
+    max-width: 800px;
+  }
+
+  .upload-label {
+    font-size: 1.4rem;
   }
 
   .image-preview img {
-    max-height: 350px;
+    max-height: 500px;
   }
 
   .close-btn {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     top: 12px;
     right: 12px;
+  }
+
+  .rate-outfit-btn {
+    padding: 1rem 0;
+    font-size: 1.2rem;
+    min-width: 250px;
   }
 }

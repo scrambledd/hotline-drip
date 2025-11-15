@@ -16,7 +16,7 @@
 }
 
 .challenge-name {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
 }
 
 .progress-dots {
@@ -58,11 +58,11 @@
 }
 
 .theme-name {
-  font-size: 1.5rem;
+  font-size: 1.7rem;
 }
 
 .theme-description {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -74,7 +74,7 @@
 }
 
 .nav-btn {
-  padding: 1rem 1rem;
+  padding: 1rem;
   font-size: 1rem;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -106,30 +106,43 @@
 
 @media (min-width: 640px) {
   .challenge-info {
-    padding: 1.5rem;
-    gap: 1.5rem;
-    margin: 2rem auto 2rem;
-    max-width: 600px;
+    padding: 2.5rem;
+    gap: 2rem;
+    margin: 0 auto 3rem;
+    max-width: 800px;
   }
 
   .challenge-name {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .dot {
+    font-size: 1.4rem;
+  }
+
+  .dot.active {
+    font-size: 1.5rem;
+  }
+
+  .theme-card {
+    padding: 2rem;
   }
 
   .theme-name {
-    font-size: 1.75rem;
+    font-size: 2rem;
   }
 
   .theme-description {
-    font-size: 1rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
   }
 
   .nav-buttons {
-    gap: 0.75rem;
+    gap: 1rem;
   }
 
   .nav-btn {
-    padding: 0.75rem 1.25rem;
-    font-size: 0.95rem;
+    padding: 1rem 1.75rem;
+    font-size: 1.2rem;
   }
 }
