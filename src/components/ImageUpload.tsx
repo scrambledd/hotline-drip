@@ -1,12 +1,7 @@
 import { useState, useRef } from "react";
 import "./ImageUpload.css";
 import { Upload, X } from "lucide-react"
-
-type ImageUploadProps = {
-  onImageSelected: (file: File) => void;
-  onRateOutfit: () => void;
-  isLoading: boolean;
-}
+import type { ImageUploadProps } from '../types'
 
 export function ImageUpload({ onImageSelected, onRateOutfit, isLoading }: ImageUploadProps) {
   const [preview, setPreview] = useState<string | null>(null);
@@ -74,7 +69,7 @@ export function ImageUpload({ onImageSelected, onRateOutfit, isLoading }: ImageU
                 Analyzing outfit<span className="dots"></span>
               </span>
             ) : (
-              "Rate outfit"
+              "Rate Outfit"
             )}
 
           </button>

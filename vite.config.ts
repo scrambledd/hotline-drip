@@ -6,6 +6,11 @@ export default defineConfig({
   plugins: [react()],
 
   server: {  
-    host: true  
+    host: true,  
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3000'
+      }
+    }
 }
 })

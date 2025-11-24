@@ -1,13 +1,6 @@
 import { getRandomTheme } from "./themeSelector";
-import type { Theme } from "../data/themes";
 import { getTodayString } from "./date";
-
-export type ChallengeStateProps = {
-  date: string,
-  challenges: Theme[];
-  currentIndex: number,
-  rerollsRemaining: number;
-}
+import type { ChallengeStateProps } from "../types";
 
 const STORAGE_KEY = 'challenge-state';
 

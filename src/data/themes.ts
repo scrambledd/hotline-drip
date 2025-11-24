@@ -1,11 +1,6 @@
-export type Theme = {
-  id: string;
-  name: string;
-  description: string;
-  prompts: string[];
-}
+import type { Theme } from "../types"
 
-export const themes = [
+export const themes: Theme[] = [
   {
     id: 'monochrome',
     name: 'Monochrome',

@@ -1,17 +1,7 @@
-import type { Theme } from "../data/themes";
-import type { ChallengeStateProps } from "../utils/themeStorage";
+import type { ChallengeInfoProps } from '../types';
 import './ChallengeInfo.css'
 
 const MAX_DOTS = 3;
-
-type ChallengeInfoProps = {
-  state: ChallengeStateProps;
-  theme: Theme;
-  onPrevious: () => void;
-  onNext: () => void;
-  onReroll: () => void;
-}
-
 
 export function ChallengeInfo({ state, theme, onPrevious, onNext, onReroll }: ChallengeInfoProps) {
   const { challenges, currentIndex, rerollsRemaining } = state;

@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { getRandomTheme } from "../utils/themeSelector";
-import { loadChallengeState, saveChallengeState, type ChallengeStateProps } from "../utils/themeStorage";
+import { loadChallengeState, saveChallengeState } from "../utils/themeStorage";
+import type { ChallengeStateProps } from "../types";
+
 
 export function useChallengeState() {
   const [state, setState] = useState<ChallengeStateProps>(loadChallengeState());
@@ -24,6 +26,7 @@ export function useChallengeState() {
   };
 
   const handleReroll = () => {
+
     if (state.rerollsRemaining <= 0) return;
 
     const usedThemeIds = state.challenges.map(c => c.id);

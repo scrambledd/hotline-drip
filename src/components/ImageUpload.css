@@ -7,7 +7,7 @@
   cursor: pointer;
   background: transparent;
   transition: all 0.2s ease;
-  margin: 20px;
+  margin-bottom: 1.7rem;
 }
 
 .image-upload:hover:not(.disabled) {
@@ -46,7 +46,7 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  margin: 0 20px;
+  margin-bottom: 1.7rem;
 }
 
 .image-container {
