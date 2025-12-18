@@ -25,6 +25,7 @@ export type ImageUploadProps = {
   onImageSelected: (file: File) => void;
   onRateOutfit: () => void;
   isLoading: boolean;
+  selectedImage: File | null;
 }
 
 export type EvaluationResult =

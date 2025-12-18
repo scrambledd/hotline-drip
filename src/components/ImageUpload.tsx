@@ -1,11 +1,20 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import "./ImageUpload.css";
 import { Upload, X } from "lucide-react"
 import type { ImageUploadProps } from '../types'
 
-export function ImageUpload({ onImageSelected, onRateOutfit, isLoading }: ImageUploadProps) {
+export function ImageUpload({ onImageSelected, onRateOutfit, isLoading, selectedImage }: ImageUploadProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!selectedImage) {
+      setPreview(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+    }
+  }, [selectedImage]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

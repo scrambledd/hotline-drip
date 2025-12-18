@@ -15,8 +15,24 @@ function App() {
 
   const currentTheme = state.challenges[state.currentIndex];
 
-  const handleImageSelected = (file: File) => {
-    setSelectedImage(file);
+  const resetUploadState = () => {
+    setEvaluationResult(null);
+    setSelectedImage(null);
+  };
+
+  const handlePreviousWithReset = () => {
+    resetUploadState();
+    handlePrevious();
+  };
+
+  const handleNextWithReset = () => {
+    resetUploadState();
+    handleNext();
+  };
+
+  const handleRerollWithReset = () => {
+    resetUploadState();
+    handleReroll();
   };
 
   const handleEvaluate = async () => {
@@ -44,10 +60,10 @@ function App() {
       }
 
       const data = await response.json();
+
       setEvaluationResult(data);
 
-    } catch (error) {
-      console.error("Evaluation error:", error);
+    } catch {
       setEvaluationResult({ error: true, message: "Something went wrong. Please try again." })
     } finally {
       setIsEvaluating(false);
@@ -56,18 +72,29 @@ function App() {
 
   return (
     <>
+      <div className="logo-container">
+        <img className="logo" src="/logo2.svg" />
+
+
+        <div className="brand">
+          <h2>HOTLINE</h2>
+          <h2>DRIP</h2>
+        </div>
+      </div>
+
       <ChallengeInfo
         state={state}
         theme={currentTheme}
-        onPrevious={handlePrevious}
-        onNext={handleNext}
-        onReroll={handleReroll}
+        onPrevious={handlePreviousWithReset}
+        onNext={handleNextWithReset}
+        onReroll={handleRerollWithReset}
       />
 
       <ImageUpload
-        onImageSelected={handleImageSelected}
+        onImageSelected={setSelectedImage}
         onRateOutfit={handleEvaluate}
         isLoading={isEvaluating}
+        selectedImage={selectedImage}
       />
 
       <EvaluationResult

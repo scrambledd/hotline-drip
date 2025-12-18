@@ -1,0 +1,83 @@
+import base64
+import json
+
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
+
+
+def is_allowed_file(filename: str):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+
+def parse_json_response(content: str):
+    # remove spaces at the beginning and end of string
+    content = content.strip()
+
+    # remove markdown blocks if present
+    if content.startswith('```'):
+        content = content.split('\n', 1)[1] if '\n' in content else content[3:]
+        if '```' in content:
+            content = content.rsplit('```', 1)[0]
+        content = content.strip()
+
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError:
+        return None
+
+
+def generate_feedback(client, image_bytes: bytes, theme_name: str, score: float):
+    base64_image = base64.b64encode(image_bytes).decode('utf-8')
+
+    if score >= 90:
+        score_context = "The outfit is an excellent match for the theme."
+    elif score >= 75:
+        score_context = "The outfit fits the theme quite well."
+    elif score >= 60:
+        score_context = "The outfit has some elements that match the theme."
+    else:
+        score_context = "The outfit could be adjusted to better match the theme"
+
+    try:
+        response = client.responses.create(
+            model="gpt-4o-mini",
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": f"""You're a friendly fashion advisor. The user attempted the "{theme_name}" challenge.
+
+First check if this image shows a person wearing an outfit. If not (e.g. it's a car, landscape, object or no person visible), respond with ONLY this JSON:
+{{"outfit_detected": false}}            
+
+If an outfit IS visible, respond with ONLY this JSON:
+{{"outfit_detected: true, "feedback": "your feedback here"}}
+
+{score_context}
+
+Provide brief, encouraging feedback (1-2 sentences max):
+1. What works well about their outfit for this theme
+2. One specific styling tip to enhance the look
+Be positive, specific, and constructive. Keep it conversational and fun!"""
+                        },
+                        {
+                            "type": "input_image",
+                            "image_url": f"data:image/jpeg;base64,{base64_image}"
+                        }
+                    ]
+                }
+            ],
+            max_completion_tokens=200
+        )
+
+        result = parse_json_response(response.output[0].content.text)
+
+        if result and result.get('outfit_detected'):
+            return {'outfit_detected': True, 'feedback': result.get('feedback', '')}
+        
+        return {'outfit_detected', False}
+
+    except Exception as e:
+        print(f"Feedback generation error: {str(e)}")
+        return "Great effort on today's challenge! Keep experimenting with your style."

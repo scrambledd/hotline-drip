@@ -9,6 +9,11 @@
   font-family: hdFont;
   src: url('/hdFont.ttf')
 }
+
+@font-face {
+  font-family: hdBrandFont;
+  src: url('/hdFont2.ttf')
+}
   
 body {
   font-family: hdFont, serif;
@@ -36,5 +41,48 @@ button {
   font-family: inherit;
 }
 
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0 1rem;
+
+}
+
+.logo {
+  height: 200px; 
+  width: auto;
+}
+
+.brand h2 {
+  font-family: hdBrandFont;
+  font-size: 50px;
+  margin-left: 30px;
+  text-align: center;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+}
+
+.brand h2:first-child {
+  color: rgba(221, 52, 24, 0.85);
+}
+
+.brand h2:last-child {
+  color: transparent;
+  -webkit-text-stroke: 2px #1a1a1a;
+  /*text-stroke: 2px #1a1a1a;*/
+}
+
+@media(min-width: 640px) {
+  .brand h2 {
+  font-size: 70px;
+  margin-left: 50px;
+}
+
+.logo {
+  height: 250px; 
+  width: auto;
+}
+}
 
 
