@@ -7,8 +7,6 @@ class ThemeEvaluator:
     self.fclip = FashionCLIP('fashion-clip')
   
   def evaluate(self, image: Image.Image, prompts: list[str]):
-    similarities = self.fclip.compute_similarity(image, prompts)
-
     # encode image and text
     image_embeddings = self.fclip.encode_images([image], batch_size=1)
 

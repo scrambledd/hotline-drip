@@ -25,7 +25,7 @@ def parse_json_response(content: str):
         return None
 
 
-def generate_feedback(client, image_bytes: bytes, theme_name: str, score: float):
+def generate_feedback(client, image_bytes: bytes, mime_type: str, theme_name: str, score: float):
     base64_image = base64.b64encode(image_bytes).decode('utf-8')
 
     if score >= 90:
@@ -38,7 +38,7 @@ def generate_feedback(client, image_bytes: bytes, theme_name: str, score: float)
         score_context = "The outfit could be adjusted to better match the theme"
 
     try:
-        response = client.responses.create(
+        response = client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[
                 {
@@ -49,10 +49,10 @@ def generate_feedback(client, image_bytes: bytes, theme_name: str, score: float)
                             "text": f"""You're a friendly fashion advisor. The user attempted the "{theme_name}" challenge.
 
 First check if this image shows a person wearing an outfit. If not (e.g. it's a car, landscape, object or no person visible), respond with ONLY this JSON:
-{{"outfit_detected": false}}            
+{{"outfit_detected": false}}
 
 If an outfit IS visible, respond with ONLY this JSON:
-{{"outfit_detected: true, "feedback": "your feedback here"}}
+{{"outfit_detected": true, "feedback": "your feedback here"}}
 
 {score_context}
 
@@ -62,22 +62,24 @@ Provide brief, encouraging feedback (1-2 sentences max):
 Be positive, specific, and constructive. Keep it conversational and fun!"""
                         },
                         {
-                            "type": "input_image",
-                            "image_url": f"data:image/jpeg;base64,{base64_image}"
+                            "type": "image_url",
+                            "image_url": {"url": f"data:{mime_type};base64,{base64_image}"}
                         }
                     ]
                 }
             ],
-            max_completion_tokens=200
+            max_tokens=200
         )
 
-        result = parse_json_response(response.output[0].content.text)
+        raw = response.choices[0].message.content
+        print(f"LLM response: {raw}")
+        result = parse_json_response(raw)
 
         if result and result.get('outfit_detected'):
             return {'outfit_detected': True, 'feedback': result.get('feedback', '')}
-        
-        return {'outfit_detected', False}
+
+        return {'outfit_detected': False}
 
     except Exception as e:
         print(f"Feedback generation error: {str(e)}")
-        return "Great effort on today's challenge! Keep experimenting with your style."
+        return {'outfit_detected': False}

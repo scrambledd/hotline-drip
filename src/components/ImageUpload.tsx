@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import "./ImageUpload.css";
-import { Upload, X } from "lucide-react"
+import { Upload } from "lucide-react"
 import type { ImageUploadProps } from '../types'
 
 export function ImageUpload({ onImageSelected, onRateOutfit, isLoading, selectedImage }: ImageUploadProps) {
@@ -58,15 +58,12 @@ export function ImageUpload({ onImageSelected, onRateOutfit, isLoading, selected
       ) : (
         <div className="image-preview">
           <div className="image-container">
-            <img src={preview} alt="Outfit preview" />
-            <button
-              onClick={handleClick}
-              className="close-btn"
-              disabled={isLoading}
-              aria-label="Remove image"
-            >
-              <X size={20} />
-            </button>
+            <img
+              src={preview}
+              alt="Outfit preview"
+              onClick={isLoading ? undefined : handleClick}
+              style={{ cursor: isLoading ? 'default' : 'pointer' }}
+            />
           </div>
           <button
             className="rate-outfit-btn"
@@ -84,6 +81,7 @@ export function ImageUpload({ onImageSelected, onRateOutfit, isLoading, selected
           </button>
         </div>
       )}
+
     </>
   )
 } 

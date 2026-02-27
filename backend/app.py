@@ -41,7 +41,8 @@ def evaluate_outfit():
         image = Image.open(io.BytesIO(image_bytes))
 
         score = evaluator.evaluate(image, theme_prompts)
-        result = generate_feedback(client, image_bytes, theme_name, score)
+        mime_type = image_file.content_type or 'image/jpeg'
+        result = generate_feedback(client, image_bytes, mime_type, theme_name, score)
 
         if not result['outfit_detected']:
             return jsonify({'error': True, 'message': 'An outfit could not be detected, please try again.'})
