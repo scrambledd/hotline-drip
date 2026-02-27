@@ -24,6 +24,7 @@ def evaluate_outfit():
     try:
         image_file = request.files.get('image')
         theme_name = request.form.get('themeName')
+        theme_description = request.form.get('themeDescription', '')
         theme_prompts_raw = request.form.get('themePrompts')
 
         if not image_file or not theme_name or not theme_prompts_raw:
@@ -40,14 +41,15 @@ def evaluate_outfit():
         image_bytes = image_file.read()
         image = Image.open(io.BytesIO(image_bytes))
 
-        score = evaluator.evaluate(image, theme_prompts)
+        clip_score = evaluator.evaluate(image, theme_prompts)
         mime_type = image_file.content_type or 'image/jpeg'
-        result = generate_feedback(client, image_bytes, mime_type, theme_name, score)
+        result = generate_feedback(client, image_bytes, mime_type, theme_name, theme_description, clip_score)
 
         if not result['outfit_detected']:
             return jsonify({'error': True, 'message': 'Please upload a photo showing your full outfit (head to toe). Partial or cropped images cannot be rated.'})
-        
-        return jsonify({'error': False, 'score': round(score, 1), 'feedback': result['feedback']})
+
+        final_score = round(result['blended_score'], 1)
+        return jsonify({'error': False, 'score': final_score, 'feedback': result['feedback']})
     
     except Exception as e:
         print(f"Error: {str(e)}")

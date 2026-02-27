@@ -43,6 +43,7 @@ function App() {
     const formData = new FormData();
     formData.append("image", selectedImage);
     formData.append("themeName", currentTheme.name);
+    formData.append("themeDescription", currentTheme.description);
     formData.append("themePrompts", JSON.stringify(currentTheme.prompts));
 
     try {

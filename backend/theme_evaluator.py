@@ -25,7 +25,7 @@ class ThemeEvaluator:
 
     score = self._normalize_score(max_similarity)
 
-    return float(score)
+    return int(round(score))
   
   def _normalize_score(self, similarity: float):
     if similarity >= 0.35:
