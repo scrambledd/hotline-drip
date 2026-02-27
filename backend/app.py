@@ -45,7 +45,7 @@ def evaluate_outfit():
         result = generate_feedback(client, image_bytes, mime_type, theme_name, score)
 
         if not result['outfit_detected']:
-            return jsonify({'error': True, 'message': 'An outfit could not be detected, please try again.'})
+            return jsonify({'error': True, 'message': 'Please upload a photo showing your full outfit (head to toe). Partial or cropped images cannot be rated.'})
         
         return jsonify({'error': False, 'score': round(score, 1), 'feedback': result['feedback']})
     

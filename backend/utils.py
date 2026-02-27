@@ -48,10 +48,14 @@ def generate_feedback(client, image_bytes: bytes, mime_type: str, theme_name: st
                             "type": "text",
                             "text": f"""You're a friendly fashion advisor. The user attempted the "{theme_name}" challenge.
 
-First check if this image shows a person wearing an outfit. If not (e.g. it's a car, landscape, object or no person visible), respond with ONLY this JSON:
+First check if this image shows a person's FULL outfit from head to toe (or at least head to below the knees). The full body must be visible to evaluate the outfit properly. If any of these are true, respond with ONLY this JSON:
+- No person is visible (e.g. it's a car, landscape, object, etc.)
+- Only the face or head is visible
+- Only the upper body is visible (torso, chest, shoulders — without seeing the legs/lower half)
+- The body is cropped and a complete outfit cannot be assessed
 {{"outfit_detected": false}}
 
-If an outfit IS visible, respond with ONLY this JSON:
+If a full outfit IS visible (at minimum showing the upper body down to the legs/feet), respond with ONLY this JSON:
 {{"outfit_detected": true, "feedback": "your feedback here"}}
 
 {score_context}
