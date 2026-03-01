@@ -47,28 +47,28 @@ export function ChallengeInfo({ state, theme, onPrevious, onNext, onReroll }: Ch
         <p className="theme-description">{theme.description}</p>
       </div>
 
-        <div className="nav-buttons">
-          {canGoPrevious && (
-            <button onClick={onPrevious} className="nav-btn btn-previous">
-               ← Previous
-            </button>
-          )}
-
-          {canGoNext && (
-            <button onClick={onNext} className="nav-btn btn-next">
-               Next →
-            </button>
-          )}
-
-          <button
-            onClick={onReroll}
-            disabled={!canReroll}
-            className={`nav-btn btn-reroll ${!canReroll ? "disabled" : ""}`}
-          >
-            {getRerollButtonText()}
+      <div className="nav-buttons">
+        {canGoPrevious && (
+          <button onClick={onPrevious} className="nav-btn btn-previous">
+            ← Previous
           </button>
+        )}
 
-        </div>
+        {canGoNext && (
+          <button onClick={onNext} className="nav-btn btn-next">
+            Next →
+          </button>
+        )}
+
+        <button
+          onClick={onReroll}
+          disabled={!canReroll}
+          className={`nav-btn btn-reroll ${!canReroll ? "disabled" : ""}`}
+        >
+          {getRerollButtonText()}
+        </button>
+
+      </div>
     </div>
   );
 }

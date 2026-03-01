@@ -1,3 +1,15 @@
+:root {
+  --color-primary: #DD3418;
+  --color-primary-muted: rgba(221, 52, 24, 0.85);
+  --color-primary-hover: rgba(221, 52, 24, 0.8);
+  --color-primary-subtle: rgba(221, 52, 24, 0.05);
+  --color-text: #1a1a1a;
+  --color-text-muted: #4b4b4b;
+  --color-text-disabled: #9ca3af;
+  --color-border-disabled: #d1d5db;
+  --color-bg: rgb(247, 246, 242);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -14,27 +26,12 @@
   font-family: hdBrandFont;
   src: url('/hdFont2.ttf')
 }
-  
+
 body {
   font-family: hdFont, serif;
-  /*
-  background-color: #faf3dd;
-  */
-  /*
-  background-color: rgba(238, 237, 233);
-  */
-  /*
-  background-color: rgba(241, 238, 231);
-  */
-  background-color: rgba(247, 246, 242);
-  /*color: #303030;*/
-  color: #1a1a1a;;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   margin: 2rem 0.65rem 2rem;
-  
-  /*
-  background-color: rgba(240, 230, 228);
-  */
-
 }
 
 button {
@@ -46,43 +43,39 @@ button {
   justify-content: center;
   align-items: center;
   padding: 2rem 0 1rem;
-
 }
 
 .logo {
-  height: 200px; 
+  height: 200px;
   width: auto;
 }
 
 .brand h2 {
   font-family: hdBrandFont;
-  font-size: 50px;
-  margin-left: 30px;
+  font-size: 3.125rem;
+  margin-left: 1.875rem;
   text-align: center;
   letter-spacing: 0.1em;
   line-height: 1.2;
 }
 
 .brand h2:first-child {
-  color: rgba(221, 52, 24, 0.85);
+  color: var(--color-primary-muted);
 }
 
 .brand h2:last-child {
   color: transparent;
-  -webkit-text-stroke: 2px #1a1a1a;
-  /*text-stroke: 2px #1a1a1a;*/
+  -webkit-text-stroke: 2px var(--color-text);
 }
 
-@media(min-width: 640px) {
+@media (min-width: 640px) {
   .brand h2 {
-  font-size: 70px;
-  margin-left: 50px;
-}
+    font-size: 4.375rem;
+    margin-left: 3.125rem;
+  }
 
-.logo {
-  height: 250px; 
-  width: auto;
+  .logo {
+    height: 250px;
+    width: auto;
+  }
 }
-}
-
-

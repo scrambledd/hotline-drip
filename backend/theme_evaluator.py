@@ -7,17 +7,14 @@ class ThemeEvaluator:
     self.fclip = FashionCLIP('fashion-clip')
   
   def evaluate(self, image: Image.Image, prompts: list[str]):
-    # encode image and text
+
     image_embeddings = self.fclip.encode_images([image], batch_size=1)
 
     text_embeddings = self.fclip.encode_text(prompts, batch_size=len(prompts))
 
-    # normalize embeddings
     image_embeddings = image_embeddings / np.linalg.norm(image_embeddings, ord=2, axis=-1, keepdims=True)
 
     text_embeddings = text_embeddings / np.linalg.norm(text_embeddings, ord=2, axis=-1, keepdims=True)
-
-    # compute cosine similarity
 
     similarities = np.dot(image_embeddings, text_embeddings.T)[0]
     

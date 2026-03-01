@@ -3,30 +3,29 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  border: 2px solid #DD3418;
+  border: 2px solid var(--color-primary);
   padding: 1.2rem;
-  background-color: rgba(221, 52, 24, 0.05);
+  background-color: var(--color-primary-subtle);
 }
 
 .evaluation-score {
   font-size: 3rem;
   margin-bottom: 0.3rem;
-  color: #DD3418;
+  color: var(--color-primary);
 }
 
 .evaluation-title {
   width: 95%;
-  border-bottom: 1px dashed #DD3418;
+  border-bottom: 1px dashed var(--color-primary);
   padding-bottom: 0.3rem;
   margin-bottom: 1.3rem;
   font-size: 1.3rem;
 }
 
-
 @media (min-width: 640px) {
   .evaluation-result {
     max-width: 800px;
-    margin: 0 auto; 
+    margin: 0 auto;
   }
 
   .evaluation-score {

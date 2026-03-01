@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 2px dashed #DD3418;
+  border: 2px dashed var(--color-primary);
   padding: 2rem;
   cursor: pointer;
   background: transparent;
@@ -11,18 +11,14 @@
 }
 
 .image-upload:hover:not(.disabled) {
-  
-  background-color: rgba(221, 52, 24, 0.05);
-  /*
-  border-color: rgb(221, 52, 24, 0.7);
-  */
+  background-color: var(--color-primary-subtle);
   opacity: 0.7;
 }
 
 .image-upload.disabled {
   cursor: not-allowed;
   opacity: 0.6;
-  border-color: #d1d5db;
+  border-color: var(--color-border-disabled);
 }
 
 .upload-content {
@@ -30,7 +26,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  color: #DD3418;
+  color: var(--color-primary);
 }
 
 .upload-label {
@@ -38,7 +34,7 @@
 }
 
 .image-upload.disabled .upload-content {
-  color: #9ca3af;
+  color: var(--color-text-disabled);
 }
 
 .image-preview {
@@ -63,35 +59,9 @@
   border-radius: 4px;
 }
 
-.close-btn {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(255, 255, 255, 0.7);
-  color: #1a1a1a;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.close-btn:hover:not(:disabled) {
-   background-color: rgba(255, 255, 255, 0.8);
-}
-
-.close-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
 .rate-outfit-btn {
   padding: 1rem 0;
-  background-color: #DD3418;
+  background-color: var(--color-primary);
   color: white;
   border: none;
   font-size: 1rem;
@@ -102,13 +72,12 @@
 }
 
 .rate-outfit-btn:hover:not(:disabled) {
-  background-color: rgba(221, 52, 24, 0.8);
+  background-color: var(--color-primary-hover);
 }
 
 .rate-outfit-btn:disabled {
   cursor: not-allowed;
   opacity: 0.6;
-  /*background-color: #9ca3af;*/
 }
 
 .loading-text {
@@ -122,11 +91,25 @@
 }
 
 @keyframes dots {
-  0%   { content: ''; }
-  25%  { content: '.'; }
-  50%  { content: '..'; }
-  75%  { content: '...'; }
-  100% { content: ''; }
+  0% {
+    content: '';
+  }
+
+  25% {
+    content: '.';
+  }
+
+  50% {
+    content: '..';
+  }
+
+  75% {
+    content: '...';
+  }
+
+  100% {
+    content: '';
+  }
 }
 
 @media (min-width: 640px) {
@@ -142,13 +125,6 @@
 
   .image-preview img {
     max-height: 500px;
-  }
-
-  .close-btn {
-    width: 40px;
-    height: 40px;
-    top: 12px;
-    right: 12px;
   }
 
   .rate-outfit-btn {
